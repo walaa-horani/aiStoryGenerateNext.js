@@ -1,0 +1,49 @@
+"use client"
+import React, { useState } from 'react'
+
+function StoryForm() {
+
+    const [storySubject, setStorySubject] = useState('');
+    const [storyType, setStoryType] = useState("Story Book", "Bed Story", "Educational");
+    const [ageGroup, setAgeGroup] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    
+
+  return (
+    <div className='min-h-screen p-10 bg-gray-100'>
+      <h1 className="text-3xl font-bold text-[#c9749d] mb-6">
+        Create Your Magical Story
+      </h1>
+
+      <div className='mb-6'>
+        <label className="block text-lg mb-2 ">
+          Write the subject of the story
+        </label>
+        <textarea
+             value={storySubject}
+             onChange={(e) => setStorySubject(e.target.value)}
+             className="w-full p-2 border border-gray-300 rounded"
+
+        />
+      </div>
+
+      <div className='mb-6'>
+         <h2 className="text-xl font-semibold mb-4 ">
+          1. Story Type
+        </h2>
+            <div className='grid md:grid-cols-3 gap-4 '>
+                {storyType.map((type) => (
+                    <div  onClick={() => setStoryType(type)} key={type} className='p-4 border border-gray-300 rounded'>
+                        {type}
+                    </div>
+
+                ))}
+            </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default StoryForm

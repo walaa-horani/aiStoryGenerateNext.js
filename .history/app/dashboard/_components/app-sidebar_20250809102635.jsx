@@ -1,0 +1,58 @@
+import { Button } from "@/components/ui/button"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+} from "@/components/ui/sidebar"
+import { Book, LayoutDashboardIcon } from "lucide-react"
+import Image from "next/image"
+ 
+export function AppSidebar() {
+
+
+    const  menu = [
+        {
+            title:"Dashboard",
+            icon:LayoutDashboardIcon,
+            path:"/dashboard"
+        },
+
+         {
+            title:"My Stories",
+            icon:Book,
+            path:"/my-stories"
+        },
+
+         {
+            title:"Dashboard",
+            icon:Book,
+            path:"/dashboard"
+        },
+    ]
+  return (
+    <Sidebar>
+      <SidebarHeader className="flex items-center justify-center">
+
+        <Image src="/logo.png" alt="Logo" width={150} height={150} />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+            <Button>Genereate Your Story</Button>
+        </SidebarGroup >
+
+         <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+               
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup >
+      </SidebarContent>
+      <SidebarFooter />
+    </Sidebar>
+  )
+}

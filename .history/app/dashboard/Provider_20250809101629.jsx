@@ -1,0 +1,18 @@
+import React from 'react'
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { AppSidebar } from './_components/app-sidebar'
+
+function DashboardProvider({children}) {
+  return (
+    <div>
+         <SidebarProvider>
+
+          <AppSidebar />
+      {children}
+
+       </SidebarProvider>
+    </div>
+  )
+}
+
+export default DashboardProvider

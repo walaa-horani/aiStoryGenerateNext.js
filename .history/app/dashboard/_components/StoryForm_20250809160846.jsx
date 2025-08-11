@@ -1,0 +1,56 @@
+"use client"
+import React, { useState } from 'react'
+
+function StoryForm() {
+
+    const [storySubject, setStorySubject] = useState('');
+ const storyType = [
+    { title: "Story Book", image: "/storybook.png" },
+    { title: "Bed Story", image: "/bedstory.png" },
+    { title: "Educational", image: "/educational.png" },
+  ];
+const [ageGroup, setAgeGroup] = useState('');
+const [loading, setLoading] = useState(false);
+const [selectedType, setSelectedType] = useState("");
+
+    
+
+  return (
+    <div className='min-h-screen p-10 bg-gray-100'>
+      <h1 className="text-3xl font-bold text-[#c9749d] mb-6">
+        Create Your Magical Story
+      </h1>
+
+      <div className='mb-6'>
+        <label className="block text-lg mb-2 ">
+          Write the subject of the story
+        </label>
+        <textarea
+             value={storySubject}
+             onChange={(e) => setStorySubject(e.target.value)}
+             className="w-full p-2 border border-gray-300 rounded"
+
+        />
+      </div>
+
+      <div className='mb-6'>
+         <h2 className="text-xl font-semibold mb-4 ">
+          1. Story Type
+        </h2>
+            <div className='grid md:grid-cols-3 gap-4 '>
+                {storyType.map((type) => (
+                    <div onClick={()=> setSelectedType(type.title)} key={type} className='p-4 flex flex-col items-center   rounded'>
+                        <img o  className={`w-100 h-100 object-contain mb-2 ${selectedType === type.title ? "grayscale-0": "grayscale hover:grayscale-0"}`} src={type?.image}/>
+                   
+                       <span className="text-xl ">{type.title}</span>
+                    </div>
+
+                ))}
+            </div>
+      </div>
+
+    </div>
+  )
+}
+
+export default StoryForm

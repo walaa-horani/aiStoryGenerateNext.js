@@ -1,0 +1,11 @@
+import { db } from "@/config/db"
+import { storyTable } from "@/config/schema"
+
+export async function GET(req){
+    const {searchParams} =  new URL(req.url)
+    const storyId = searchParams.get("storyId")
+
+    const result = await db.select().from(storyTable).where(eq(storyTable.storyId,storyId))
+
+    return NextResponse.json(result[0])
+}
